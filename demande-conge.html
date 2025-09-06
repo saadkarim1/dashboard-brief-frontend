@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+			rel="stylesheet"
+		/>
+		<title>Document</title>
+	</head>
+	<body>
+		<nav
+			class="hidden sm:flex container mx-auto bg-white shadow-2xs sticky top-4 ring ring-slate-300 shadow-slate-300 px-4 py-2 justify-between items-center my-6 rounded-full"
+		>
+			<a href="/">
+				<div class="flex space-x-1.5 items-center cursor-pointer">
+					<img
+						src="/assets/image copy.png"
+						alt=""
+						class="w-[24px] h-[24px] lg:w-[30px] lg:h-[30px]"
+					/>
+					<span class="text-[14px] lg:text-[16px]">Dashboard RH</span>
+				</div>
+			</a>
+			<div>
+				<ul
+					class="flex space-x-1 md:space-x-2 lg:space-x-4 text-[12px] lg:text-[14px]"
+				>
+					<li
+						class="hover:border-black transition duration-300 flex items-center justify-center ease-in cursor-pointer hover:bg-[#e5f3ff] rounded-full px-2 py-1 lg:px-4 lg:py-1.5"
+					>
+						<a href="/">Dashboard</a>
+					</li>
+					<li
+						class="hover:border-black transition duration-300 ease-in cursor-pointer hover:bg-[#e5f3ff] rounded-full px-2 py-1 lg:px-4 lg:py-1.5"
+					>
+						<a href="/mes-conges.html">Mes conges</a>
+					</li>
+					<li
+						class="hover:border-black transition duration-300 ease-in cursor-pointer bg-[#0080fc] text-white rounded-full px-2 py-1 lg:px-4 lg:py-1.5"
+					>
+						<a href="/demande-conge.html">Demande de conge</a>
+					</li>
+					<li
+						class="hover:border-black transition duration-300 ease-in cursor-pointer hover:bg-[#e5f3ff] rounded-full px-2 py-1 lg:px-4 lg:py-1.5"
+					>
+						<a href="/administration.html">Administration</a>
+					</li>
+				</ul>
+			</div>
+			<div class="flex items-center md:space-x-0.5">
+				<div
+					class="hidden md:block rounded-full bg-transparent hover:bg-slate-200 p-1 transition-colors duration-300 ease-in-out"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						height="33px"
+						viewBox="0 -960 960 960"
+						fill="#000"
+						class="cursor-pointer w-[28px] lg:w-[30px]"
+					>
+						<path
+							d="M160-200v-80h80v-280q0-83 50-147.5T420-792v-28q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v28q80 20 130 84.5T720-560v280h80v80H160Zm320-300Zm0 420q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM320-280h320v-280q0-66-47-113t-113-47q-66 0-113 47t-47 113v280Z"
+						/>
+					</svg>
+				</div>
+				<img
+					src="/assets/image_copy.png"
+					alt=""
+					class="w-[38px] h-[38px] lg:w-[50px] lg:h-[50px]"
+				/>
+			</div>
+		</nav>
+		<nav
+			class="sm:hidden mx-4 bg-white shadow-2xs sticky top-4 ring ring-slate-300 shadow-slate-300 px-4 py-2 flex justify-between items-center my-6 rounded-full"
+		>
+			<a href="/">
+				<div class="flex space-x-1.5 items-center cursor-pointer">
+					<img src="/assets/image copy.png" alt="" class="w-[24px] h-[24px]" />
+					<span>Dashboard RH</span>
+				</div>
+			</a>
+			<div class="group flex flex-col space-y-1">
+				<div
+					class="w-6 h-[3px] bg-slate-700 rounded-full transition-transform duration-300 ease-linear group-hover:rotate-45 group-hover:translate-y-[7px]"
+				></div>
+				<div
+					class="w-6 h-[3px] bg-slate-700 rounded-full group-hover:opacity-0 transition-transform duration-300 ease-linear"
+				></div>
+				<div
+					class="w-6 h-[3px] bg-slate-700 rounded-full transition-transform duration-300 ease-linear group-hover:-rotate-45 group-hover:-translate-y-[7px]"
+				></div>
+			</div>
+		</nav>
+		<main>
+			<section
+				class="container mx-auto w-[80%] sm:w-[65%] md:w-[55%] lg:w-[40%]"
+			>
+				<div class="my-3.5">
+					<h1 class="text-xl text-slate-700 font-medium">
+						Nouvelle demande de conge
+					</h1>
+					<p
+						class="text-[12px] lg:text-[13px] xl:text-[14px] font-medium text-slate-500"
+					>
+						Remplissez le formulaire ci-dossous pour soumettre vtre demande de
+						conge
+					</p>
+				</div>
+				<div
+					class="border-[1px] border-slate-300 bg-white px-4 rounded-lg py-6 md:py-8 lg:py-10"
+				>
+					<div class="flex flex-col lg:flex-row items-center gap-3">
+						<div class="w-full lg:w-[49%]">
+							<label
+								for=""
+								class="block text-[13px] xl:text-[14px] text-slate-500 font-medium"
+								>Dete de début</label
+							><input
+								type="date"
+								class="border border-slate-400 rounded-md w-[100%] px-1 py-1.5 my-1 text-slate-600 focus:outline-none text-[13px] xl:text-[14px]"
+							/>
+						</div>
+						<div class="w-full lg:w-[49%]">
+							<label
+								for=""
+								class="block text-[13px] xl:text-[14px] text-slate-500 font-medium"
+								>Dete de fin</label
+							><input
+								type="date"
+								class="border border-slate-400 rounded-md w-[100%] px-1 py-1.5 my-1 text-slate-600 focus:outline-none text-[13px] xl:text-[14px]"
+							/>
+						</div>
+					</div>
+					<div class="my-3">
+						<label
+							for=""
+							class="block text-[13px] xl:text-[14px] text-slate-500 font-medium"
+							>Type de conge</label
+						>
+						<select
+							name=""
+							id=""
+							class="border border-slate-400 rounded-md w-[100%] px-1 py-1.5 my-1 text-slate-600 focus:outline-none text-[13px] xl:text-[14px]"
+						>
+							<option value="">Selectionnez un type de conge</option>
+							<option value="">Selectionnez un type de conge</option>
+							<option value="">Selectionnez un type de conge</option>
+							<option value="">Selectionnez un type de conge</option>
+						</select>
+					</div>
+					<div class="my-3 lg:my-5">
+						<label
+							for=""
+							class="block text-[13px] xl:text-[14px] text-slate-500 font-medium"
+							>Justifacation</label
+						>
+						<textarea
+							name=""
+							id=""
+							rows="4"
+							class="border border-slate-300 w-full rounded-lg p-1.5 text-slate-700 focus:outline-[#0080fc] text-[12px] lg:text-[13px] xl:text-[14px]"
+							placeholder="Decrivez la raison de votre demande de conge..."
+						></textarea>
+						<p class="text-[11px] lg:text-[12px] font-medium text-slate-400">
+							maximum 500 caracteres
+						</p>
+					</div>
+					<div
+						class="bg-[#f6efdf] rounded-lg my-3 md:my-4 p-2 md:p-3 lg:p-4 border border-[#fba708]"
+					>
+						<div class="flex items-center space-x-1">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								height="24px"
+								viewBox="0 -960 960 960"
+								width="24px"
+								fill="#fba708"
+								class="w-[20px] h-[20px] md:w-[24px] md:h-[24px]"
+							>
+								<path
+									d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+								/>
+							</svg>
+							<h3
+								class="text-slate-700 text-[12px] md:text-[13px] lg:text-[14px]"
+							>
+								Information importante:
+							</h3>
+						</div>
+						<p
+							class="ml-7 text-[10px] lg:text-[12px] xl:text-[14px] text-slate-600"
+						>
+							Les bureaux seront fermes le 15 mars 2025 pour maintenance.
+							Planifiez vos conges en consequence
+						</p>
+					</div>
+					<div class="flex items-center space-x-1.5">
+						<button
+							class="group text-[11px] sm:text-[13px] md:text-[14px] font-medium cursor-pointer bg-[#ebf5ff] hover:bg-[#4487d2] hover:text-white border border-[#4487d2] w-[49%] rounded-lg text-[#4487d2] py-2 px-0.5 lg:py-3 lg:px-2 flex items-center justify-center gap-1 transition duration-300 ease-in-out"
+						>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 -960 960 960"
+								fill="#4487d2"
+								class="w-[18px] h-[18px]sm:w-[20px] sm:h-[20px] lg:w-[24px] lg:h-[24px] group-hover:fill-white group-hover:-rotate-45 transition-transform duration-300 ease-in-out"
+							>
+								<path d="M120-160v-240l320-80-320-80v-240l760 320-760 320Z" />
+							</svg>
+							Soumettre
+						</button>
+						<button
+							class="group font-medium text-[11px] sm:text-[13px] md:text-[14px] cursor-pointer border text-slate-700 hover:border-black border-slate-300 w-[49%] rounded-lg py-2 px-0.5 lg:py-3 lg:px-2 flex items-center justify-center gap-1 transition duration-300 ease-in-out"
+						>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 -960 960 960"
+								fill="#314158"
+								class="w-[18px] h-[18px]sm:w-[20px] sm:h-[20px] lg:w-[24px] lg:h-[24px] group-hover:rotate-[6rad] transition-transform duration-300 ease-in-out"
+							>
+								<path
+									d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z"
+								/>
+							</svg>
+							Reinitialisation
+						</button>
+					</div>
+				</div>
+			</section>
+			<section
+				class="container mx-auto w-[80%] sm:w-[65%] md:w-[55%] lg:w-[40%] my-4"
+			>
+				<div class="border-[1px] border-slate-300 bg-white p-4 rounded-lg">
+					<h1 class="text-[16px] text-slate-500 font-medium">
+						Mes dernieres demandes
+					</h1>
+					<div class="my-3">
+						<div class="border-b border-slate-200 flex items-center py-2">
+							<div
+								class="w-[80%] flex items-center gap-2 text-[12px] sm:text-[13px] lg:text-[15px] font-medium text-slate-600"
+							>
+								<span
+									class="rounded-full bg-[#29c057] h-2 w-2 md:h-2.5 md:w-2.5 lg:h-3 lg:w-3"
+								></span>
+								<div>
+									<h4 class="text-[13px] sm:text-[14px] lg:text-[16px]">
+										Conges paye
+									</h4>
+									<p>15-03-2025 - 19-03-2025</p>
+								</div>
+							</div>
+							<div
+								class="w-[20%] flex items-center justify-center text-[#f8ab4b] text-[12px] sm:text-[13px] lg:text-[14.5px]"
+							>
+								En attente
+							</div>
+						</div>
+						<div class="border-b border-slate-200 flex items-center py-2">
+							<div
+								class="w-[80%] flex items-center gap-2 sm:text-[13px] lg:text-[15px] font-medium text-slate-600"
+							>
+								<span
+									class="rounded-full bg-[#29c057] h-2 w-2 md:h-2.5 md:w-2.5 lg:h-3 lg:w-3"
+								></span>
+								<div class="">
+									<h4 class="text-[13px] sm:text-[14px] lg:text-[16px]">
+										Conges paye
+									</h4>
+									<p>15-03-2025 - 19-03-2025</p>
+								</div>
+							</div>
+							<div
+								class="w-[20%] flex items-center justify-center text-[#29c057] text-[12px] sm:text-[13px] lg:text-[14.5px]"
+							>
+								Approuve
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+		<footer
+			class="bg-white border-t-[1px] border-slate-200 py-6 sm:py-7 lg:py-10"
+		>
+			<div
+				class="container mx-auto w-[80%] grid sm:grid-cols-2 gap-4 md:flex md:justify-between md:items-center border-b-[1px] border-slate-200 pb-4"
+			>
+				<div class="text-center md:text-left">
+					<h3
+						class="text-slate-600 font-medium mb-3 text-[14px] lg:text-[16px]"
+					>
+						Ressources Humaines
+					</h3>
+					<ul
+						class="text-[12px] lg:text-[14px] text-slate-500 font-medium flex flex-col space-y-1.5"
+					>
+						<li>Service Rh</li>
+						<li>rh@entreprise.com</li>
+						<li>+2125234837</li>
+					</ul>
+				</div>
+				<div class="text-center md:text-left">
+					<h3 class="text-slate-600 font-medium mb-3 text-[14px] lg:">
+						Adresse
+					</h3>
+					<ul
+						class="text-[12px] lg:text-[14px] text-slate-500 font-medium flex flex-col space-y-1.5"
+					>
+						<li>123 Rue de l'entreprise</li>
+						<li>75001 Paris</li>
+						<li>France</li>
+					</ul>
+				</div>
+				<div class="text-center md:text-left">
+					<h3 class="text-slate-600 font-medium mb-3 text-[14px] lg:">
+						Lient utiles
+					</h3>
+					<ul
+						class="text-[12px] lg:text-[14px] text-slate-500 font-medium flex flex-col space-y-1.5"
+					>
+						<li>Reglement interieur</li>
+						<li>Convention collective</li>
+						<li>Support IT</li>
+					</ul>
+				</div>
+				<div class="text-center md:text-left">
+					<h3 class="text-slate-600 font-medium mb-3 text-[14px] lg:">
+						Urgence
+					</h3>
+					<ul
+						class="text-[12px] lg:text-[14px] text-slate-500 font-medium flex flex-col space-y-1.5"
+					>
+						<li>En cas d'urgence</li>
+						<li>Urgence@entreprise.com</li>
+						<li>+2125234837</li>
+					</ul>
+				</div>
+			</div>
+			<div class="flex items-center justify-center gap-1 pt-2 sm:pt-4">
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					height="20px"
+					viewBox="0 -960 960 960"
+					width="20px"
+					fill="#90a1b9"
+				>
+					<path
+						d="M400-320h160q17 0 28.5-11.5T600-360v-80h-80v40h-80v-160h80v40h80v-80q0-17-11.5-28.5T560-640H400q-17 0-28.5 11.5T360-600v240q0 17 11.5 28.5T400-320Zm80 240q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+					/>
+				</svg>
+				<p class="font-medium text-[10px] sm:text-[14px] text-slate-400">
+					2025 Entreprise. Tous drouts reserves
+				</p>
+			</div>
+		</footer>
+	</body>
+</html>

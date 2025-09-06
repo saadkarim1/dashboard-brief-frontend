@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+body {
+	font-family: "Roboto", sans-serif;
+	background-color: #f8fafc;
+}
+
+@keyframes floatFade {
+	0% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+	25% {
+		transform: translateY(10px);
+		opacity: 0;
+	}
+	50% {
+		transform: translateY(-10px);
+		opacity: 0;
+	}
+
+	100% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+.group:hover > :nth-child(1) {
+	animation: floatFade 0.8s ease-in-out;
+}
+
+@keyframes shakeFilter {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-4px);
+	}
+	75% {
+		transform: translateX(4px);
+	}
+}
+.group1:hover > :nth-child(1) {
+	animation: shakeFilter 0.8s ease-in-out;
+}
