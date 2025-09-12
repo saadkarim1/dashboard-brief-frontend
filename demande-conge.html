@@ -111,9 +111,20 @@
 						conge
 					</p>
 				</div>
-				<div
+				<form
+					id="congeForm"
 					class="border-[1px] border-slate-300 bg-white px-4 rounded-lg py-6 md:py-8 lg:py-10"
 				>
+					<label
+						for=""
+						class="block text-[13px] xl:text-[14px] text-slate-500 font-medium"
+						>Title</label
+					><input
+						id="title"
+						type="text"
+						placeholder="titre de rendez-vous"
+						class="border border-slate-400 rounded-md w-[100%] px-1 py-1.5 my-1 text-slate-600 focus:outline-none text-[13px] xl:text-[14px]"
+					/>
 					<div class="flex flex-col lg:flex-row items-center gap-3">
 						<div class="w-full lg:w-[49%]">
 							<label
@@ -121,6 +132,7 @@
 								class="block text-[13px] xl:text-[14px] text-slate-500 font-medium"
 								>Dete de début</label
 							><input
+								id="dateDebut"
 								type="date"
 								class="border border-slate-400 rounded-md w-[100%] px-1 py-1.5 my-1 text-slate-600 focus:outline-none text-[13px] xl:text-[14px]"
 							/>
@@ -131,6 +143,7 @@
 								class="block text-[13px] xl:text-[14px] text-slate-500 font-medium"
 								>Dete de fin</label
 							><input
+								id="dateFin"
 								type="date"
 								class="border border-slate-400 rounded-md w-[100%] px-1 py-1.5 my-1 text-slate-600 focus:outline-none text-[13px] xl:text-[14px]"
 							/>
@@ -143,14 +156,13 @@
 							>Type de conge</label
 						>
 						<select
-							name=""
-							id=""
+							id="typeConge"
 							class="border border-slate-400 rounded-md w-[100%] px-1 py-1.5 my-1 text-slate-600 focus:outline-none text-[13px] xl:text-[14px]"
 						>
-							<option value="">Selectionnez un type de conge</option>
-							<option value="">Selectionnez un type de conge</option>
-							<option value="">Selectionnez un type de conge</option>
-							<option value="">Selectionnez un type de conge</option>
+							<option value="">Sélectionnez un type de congé</option>
+							<option value="Maladie">Maladie</option>
+							<option value="Payé">Congé payé</option>
+							<option value="Sans solde">Sans solde</option>
 						</select>
 					</div>
 					<div class="my-3 lg:my-5">
@@ -160,8 +172,7 @@
 							>Justifacation</label
 						>
 						<textarea
-							name=""
-							id=""
+							id="justification"
 							rows="4"
 							class="border border-slate-300 w-full rounded-lg p-1.5 text-slate-700 focus:outline-[#0080fc] text-[12px] lg:text-[13px] xl:text-[14px]"
 							placeholder="Decrivez la raison de votre demande de conge..."
@@ -201,6 +212,7 @@
 					</div>
 					<div class="flex items-center space-x-1.5">
 						<button
+							type="submit"
 							class="group text-[11px] sm:text-[13px] md:text-[14px] font-medium cursor-pointer bg-[#ebf5ff] hover:bg-[#4487d2] hover:text-white border border-[#4487d2] w-[49%] rounded-lg text-[#4487d2] py-2 px-0.5 lg:py-3 lg:px-2 flex items-center justify-center gap-1 transition duration-300 ease-in-out"
 						>
 							<svg
@@ -214,6 +226,7 @@
 							Soumettre
 						</button>
 						<button
+							type="reset"
 							class="group font-medium text-[11px] sm:text-[13px] md:text-[14px] cursor-pointer border text-slate-700 hover:border-black border-slate-300 w-[49%] rounded-lg py-2 px-0.5 lg:py-3 lg:px-2 flex items-center justify-center gap-1 transition duration-300 ease-in-out"
 						>
 							<svg
@@ -229,7 +242,7 @@
 							Reinitialisation
 						</button>
 					</div>
-				</div>
+				</form>
 			</section>
 			<section
 				class="container mx-auto w-[80%] sm:w-[65%] md:w-[55%] lg:w-[40%] my-4"
@@ -238,13 +251,13 @@
 					<h1 class="text-[16px] text-slate-500 font-medium">
 						Mes dernieres demandes
 					</h1>
-					<div class="my-3">
-						<div class="border-b border-slate-200 flex items-center py-2">
+					<div class="my-3" id="lastDemande">
+						<!-- <div class="border-b border-slate-200 flex items-center py-2">
 							<div
 								class="w-[80%] flex items-center gap-2 text-[12px] sm:text-[13px] lg:text-[15px] font-medium text-slate-600"
 							>
 								<span
-									class="rounded-full bg-[#29c057] h-2 w-2 md:h-2.5 md:w-2.5 lg:h-3 lg:w-3"
+									class="rounded-full bg-[#f8ab4b] h-2 w-2 md:h-2.5 md:w-2.5 lg:h-3 lg:w-3"
 								></span>
 								<div>
 									<h4 class="text-[13px] sm:text-[14px] lg:text-[16px]">
@@ -278,7 +291,7 @@
 							>
 								Approuve
 							</div>
-						</div>
+						</div> -->
 					</div>
 				</div>
 			</section>
@@ -357,5 +370,6 @@
 				</p>
 			</div>
 		</footer>
+		<script type="module" src="./js/demande-conge.js"></script>
 	</body>
 </html>

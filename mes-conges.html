@@ -96,8 +96,8 @@
 				></div>
 			</div>
 		</nav>
-		<main>
-			<section class="container mx-auto my-14 px-4">
+		<main class="container mx-auto my-14 px-4">
+			<section>
 				<div
 					class="border-[1px] border-slate-300 my-8 p-6 rounded-lg text-xl bg-white"
 				>
@@ -125,7 +125,7 @@
 							</div>
 							<div class="text-[16px] lg:text-[18px] text-center lg:text-left">
 								<h4>Solde restant</h4>
-								<p>23</p>
+								<p id="solde">23</p>
 							</div>
 						</div>
 						<div
@@ -145,7 +145,7 @@
 							</div>
 							<div class="text-[16px] lg:text-[18px] text-center lg:text-left">
 								<h4>Approuvees</h4>
-								<p>12</p>
+								<p id="approuvee">12</p>
 							</div>
 						</div>
 						<div
@@ -165,7 +165,7 @@
 							</div>
 							<div class="text-[16px] lg:text-[18px] text-center lg:text-left">
 								<h4>En attente</h4>
-								<p>12</p>
+								<p id="en_attente">12</p>
 							</div>
 						</div>
 						<div
@@ -185,13 +185,14 @@
 							</div>
 							<div class="text-[16px] lg:text-[18px] text-center lg:text-left">
 								<h4>Refuses</h4>
-								<p>12</p>
+								<p id="refusee">12</p>
 							</div>
 						</div>
 					</div>
 				</div>
-
-				<div
+			</section>
+			<section id="congesSection">
+				<!-- <div
 					class="bg-white rounded-lg border-[1px] border-slate-300 py-4 px-4 my-6"
 				>
 					<div class="flex items-center justify-between">
@@ -249,9 +250,28 @@
 							</div>
 						</div>
 					</div>
-				</div>
+					<div class="my-4">
+						<div
+							class="flex items-center justify-between text-slate-600 font-medium"
+						>
+							<div class="w-[33%]">Date</div>
+							<div class="w-[33%]">Duree</div>
+							<div class="w-[33%]">Type</div>
+						</div>
+						<div
+							class="flex items-center justify-between text-slate-600 text-[14px]"
+						>
+							<div class="w-[33%]">
+								Du 20 juillet 2025 <br />
+								Au 25 juillet 2025
+							</div>
+							<div class="w-[33%]">5 jours</div>
+							<div class="w-[33%]">conoge maladie</div>
+						</div>
+					</div>
+				</div> -->
 
-				<div
+				<!-- <div
 					class="bg-white rounded-lg border-[1px] border-slate-300 py-4 px-4 my-6"
 				>
 					<div class="flex items-center justify-between">
@@ -280,8 +300,8 @@
 							<p>Approuvé par Jean Martin</p>
 						</div>
 					</div>
-				</div>
-				<div
+				</div> -->
+				<!-- <div
 					class="bg-white rounded-lg border-[1px] border-slate-300 py-4 px-4 my-6"
 				>
 					<div class="flex items-center justify-between">
@@ -310,8 +330,70 @@
 							<p>Refusé par Jean Martin</p>
 						</div>
 					</div>
-				</div>
+				</div> -->
 			</section>
+			<div
+				id="modifyPopup"
+				class="fixed inset-0 bg-black/45 flex items-center justify-center hidden z-50"
+			>
+				<div class="bg-white p-6 rounded-lg w-[90%] max-w-md">
+					<h2 class="text-lg font-semibold mb-4">Modifier le congé</h2>
+					<div class="flex flex-col gap-3">
+						<div>
+							<label
+								for=""
+								class="block text-[13px] xl:text-[14px] text-slate-500 font-medium"
+								>Dete de debut</label
+							><input
+								id="popupDateDebut"
+								type="date"
+								class="border border-slate-400 rounded-md w-[100%] px-1 py-1.5 my-1 text-slate-600 focus:outline-none text-[13px] xl:text-[14px]"
+							/>
+						</div>
+						<div>
+							<label
+								for=""
+								class="block text-[13px] xl:text-[14px] text-slate-500 font-medium"
+								>Dete de fin</label
+							><input
+								id="popupDateFin"
+								type="date"
+								class="border border-slate-400 rounded-md w-[100%] px-1 py-1.5 my-1 text-slate-600 focus:outline-none text-[13px] xl:text-[14px]"
+							/>
+						</div>
+						<div class="">
+							<label
+								for=""
+								class="block text-[13px] xl:text-[14px] text-slate-500 font-medium"
+								>Type de conge</label
+							>
+							<select
+								id="popupType"
+								class="border border-slate-400 rounded-md w-[100%] px-1 py-1.5 my-1 text-slate-600 focus:outline-none text-[13px] xl:text-[14px]"
+							>
+								<option value="">Sélectionnez un type de congé</option>
+								<option value="Maladie">Maladie</option>
+								<option value="Payé">Congé payé</option>
+								<option value="Sans solde">Sans solde</option>
+							</select>
+						</div>
+					</div>
+					<div class="flex items-center gap-2 mt-4">
+						<button
+							id="popupCancel"
+							class="w-[49%] px-4 py-1 cursor-pointer border rounded-sm text-[17px] md:text-[18px]"
+						>
+							Annuler
+						</button>
+						<button
+							id="popupModify"
+							class="w-[49%] border-[1px] border-[#4487d2] bg-[#ebf5ff] py-1 px-1.5 sm:py-1 sm:px-2 rounded-sm text-[17px] md:text-[18px] space-x-0.5 items-center cursor-pointer text-[#4487d2]"
+						>
+							Modifier
+						</button>
+					</div>
+				</div>
+			</div>
 		</main>
 		<footer
 			class="bg-white border-t-[1px] border-slate-200 py-6 sm:py-7 lg:py-10"
@@ -387,5 +469,6 @@
 				</p>
 			</div>
 		</footer>
+		<script type="module" src="/js/mes-conges.js"></script>
 	</body>
 </html>

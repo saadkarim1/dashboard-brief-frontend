@@ -1,0 +1,107 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Saad",
+      "age": 24,
+      "conges_payes": 14,
+      "rtt": 3,
+      "conges_maladie": 4,
+      "post": "Developer"
+    },
+    {
+      "id": "2",
+      "name": "Karim",
+      "age": 28,
+      "conges_payes": 28,
+      "rtt": 3,
+      "conges_maladie": 4,
+      "post": "Front end devloper"
+    },
+    {
+      "id": "3",
+      "name": "soufiane",
+      "age": 28,
+      "conges_payes": 28,
+      "rtt": 3,
+      "conges_maladie": 4,
+      "post": "Manager"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "1",
+      "title": "Fermture exceptionnelle",
+      "description": "Les bureaux seront fermes le 15 mars 2025 pour maintenance. Planifiez vos conges en consequence"
+    },
+    {
+      "id": "2",
+      "title": "Fermture exceptionnelle",
+      "description": "saadLes bureaux seront fermes le 15 mars 2025 pour maintenance. Planifiez vos conges en consequence"
+    },
+    {
+      "id": "3",
+      "title": "Réunion d'équipe",
+      "description": "Une réunion est prévue le 20 mars 2025 à 10h dans la salle de conférence principale."
+    },
+    {
+      "id": "4",
+      "title": "Nouvelle politique de sécurité",
+      "description": "À partir du 1er avril 2025, l’authentification à deux facteurs sera obligatoire pour tous les comptes."
+    }
+  ],
+  "rendez_vous": [
+    {
+      "id": "1",
+      "title": "Conges ete",
+      "date_debut": "28-7-2025",
+      "date_fin": "28-7-2025",
+      "duree": 1,
+      "type": "maladie",
+      "status": "Approuvee",
+      "userId": 1
+    },
+    {
+      "id": "2",
+      "title": "Pont de mai",
+      "date_debut": "28-7-2025",
+      "date_fin": "28-7-2025",
+      "duree": 1,
+      "type": "maladie",
+      "status": "Approuvee",
+      "userId": 1
+    },
+    {
+      "id": "3",
+      "title": "Conge de Paques",
+      "date_debut": "28-7-2025",
+      "date_fin": "28-7-2025",
+      "duree": 1,
+      "type": "maladie",
+      "status": "Approuvee",
+      "userId": 1
+    },
+    {
+      "id": "4",
+      "title": "conge de ete",
+      "date_debut": "2025-09-20",
+      "date_fin": "2025-09-28",
+      "duree": 7,
+      "type": "Payé",
+      "justification": "blablablablablablabla",
+      "status": "En attente",
+      "userId": 1
+    },
+    {
+      "id": "41",
+      "title": "uyguy",
+      "date_debut": "2025-09-20",
+      "date_fin": "2025-09-25",
+      "duree": 6,
+      "type": "Maladie",
+      "justification": "jhgfhfg",
+      "status": "Refusee",
+      "userId": 1
+    }
+  ]
+}

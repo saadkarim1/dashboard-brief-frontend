@@ -10,11 +10,17 @@
 			href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
 			rel="stylesheet"
 		/>
+		<link
+			href="https://cdn.jsdelivr.net/npm/daisyui@5"
+			rel="stylesheet"
+			type="text/css"
+		/>
+		<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 		<title>Document</title>
 	</head>
 	<body>
 		<nav
-			class="hidden sm:flex container mx-auto bg-white shadow-2xs sticky top-4 ring ring-slate-300 shadow-slate-300 px-4 py-2 justify-between items-center my-6 rounded-full"
+			class="z-50 hidden sm:flex container mx-auto bg-white shadow-2xs sticky top-4 ring ring-slate-300 shadow-slate-300 px-4 py-2 justify-between items-center my-6 rounded-full"
 		>
 			<a href="/">
 				<div class="flex space-x-1.5 items-center cursor-pointer">
@@ -106,6 +112,7 @@
 						Bienvenue, gerez vous conges et suivez vos demandes
 					</p>
 				</div>
+				<!-- CAROUSEL -->
 				<div
 					class="border-[1px] border-[#8a6fd6] my-4 md:my-8 p-3 md:p-6 rounded-lg text-xl bg-[#e9e3ff]"
 				>
@@ -113,6 +120,7 @@
 						<h1>Notifications importantes</h1>
 						<div class="flex items-center space-x-1.5">
 							<div
+								id="prev"
 								class="bg-[#8a6fd6] rounded-full p-0.5 md:p-1.5 cursor-pointer"
 							>
 								<svg
@@ -127,6 +135,7 @@
 								</svg>
 							</div>
 							<div
+								id="next"
 								class="bg-[#8a6fd6] rounded-full p-0.5 md:p-1.5 cursor-pointer"
 							>
 								<svg
@@ -142,32 +151,94 @@
 							</div>
 						</div>
 					</div>
-					<div class="bg-white rounded-lg my-4 p-4">
-						<div class="flex items-center space-x-1">
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								height="24px"
-								viewBox="0 -960 960 960"
-								width="24px"
-								fill="#4b5563"
-							>
-								<path
-									d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
-								/>
-							</svg>
-							<h3 class="text-slate-700 text-[16px] lg:text-[18px]">
-								Fermture exceptionnelle
-							</h3>
+					<div class="w-full overflow-hidden">
+						<div
+							id="notifications"
+							class="flex transition-transform duration-600 ease-in-out"
+						>
+							<!-- notification 1 -->
+							<!-- <div class="bg-white min-w-[97%] m-4 rounded-lg p-4">
+								<div>
+									<div class="flex items-center space-x-1">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											height="24px"
+											viewBox="0 -960 960 960"
+											width="24px"
+											fill="#4b5563"
+										>
+											<path
+												d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+											/>
+										</svg>
+										<h3 class="text-slate-700 text-[16px] lg:text-[18px]">
+											Fermture exceptionnelle
+										</h3>
+									</div>
+									<p class="ml-7 text-[12px] lg:text-[15px] text-slate-600">
+										Les bureaux seront fermes le 15 mars 2025 pour maintenance.
+										Planifiez vos conges en consequence
+									</p>
+								</div>
+							</div> -->
+							<!-- notification 1 -->
+							<!-- notification 2 -->
+							<!-- <div class="bg-white min-w-[97%] m-4 rounded-lg p-4 flex">
+								<div>
+									<div class="flex items-center space-x-1">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											height="24px"
+											viewBox="0 -960 960 960"
+											width="24px"
+											fill="#4b5563"
+										>
+											<path
+												d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+											/>
+										</svg>
+										<h3 class="text-slate-700 text-[16px] lg:text-[18px]">
+											Fermture exceptionnelle
+										</h3>
+									</div>
+									<p class="ml-7 text-[12px] lg:text-[15px] text-slate-600">
+										Les bureaux seront fermes le 15 mars 2025 pour maintenance.
+										Planifiez vos conges en consequence
+									</p>
+								</div>
+							</div> -->
+							<!-- notification 2 -->
+							<!-- notification 3 -->
+							<!-- <div class="bg-white min-w-[97%] m-4 rounded-lg p-4 flex">
+								<div>
+									<div class="flex items-center space-x-1">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											height="24px"
+											viewBox="0 -960 960 960"
+											width="24px"
+											fill="#4b5563"
+										>
+											<path
+												d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"
+											/>
+										</svg>
+										<h3 class="text-slate-700 text-[16px] lg:text-[18px]">
+											Fermture exceptionnelle
+										</h3>
+									</div>
+									<p class="ml-7 text-[12px] lg:text-[15px] text-slate-600">
+										Les bureaux seront fermes le 15 mars 2025 pour maintenance.
+										Planifiez vos conges en consequence
+									</p>
+								</div>
+							</div> -->
+							<!-- notification 3 -->
 						</div>
-						<p class="ml-7 text-[12px] lg:text-[15px] text-slate-600">
-							Les bureaux seront fermes le 15 mars 2025 pour maintenance.
-							Planifiez vos conges en consequence
-						</p>
 					</div>
 				</div>
-				<div
-					class="grid grid-cols-2 gap-3 sm:flex sm:flex-row justify-between items-center"
-				>
+				<!-- END CAROUSEL -->
+				<div class="grid grid-cols-2 gap-3 sm:flex items-center">
 					<div
 						class="sm:w-[32%] bg-[#ebf5ff] rounded-lg border-[1px] border-[#4487d2] p-2 md:p-3 lg:p-4"
 					>
@@ -194,19 +265,19 @@
 							class="flex justify-between text-slate-500 items-center mb-2 lg:mb-2.5 text-[13px] md:text-[15px]"
 						>
 							<p>Conges payes</p>
-							<p>25 jours</p>
+							<p id="congePaye">25 jours</p>
 						</div>
 						<div
 							class="flex justify-between text-slate-500 items-center mb-2 lg:mb-2.5 text-[13px] md:text-[15px]"
 						>
 							<p>RTT</p>
-							<p>8 jours</p>
+							<p id="rtt">8 jours</p>
 						</div>
 						<div
 							class="flex justify-between text-slate-500 items-center mb-2 lg:mb-2.5 text-[13px] md:text-[15px]"
 						>
 							<p>Conges maladie</p>
-							<p>5 jours</p>
+							<p id="congeMaladie">5 jours</p>
 						</div>
 					</div>
 					<div
@@ -234,20 +305,20 @@
 						<div
 							class="flex justify-between text-slate-500 items-center lg:mb-2.5 text-[13px] md:text-[15px] mb-2"
 						>
-							<p>en attente</p>
-							<p>25 jours</p>
+							<p>En attente</p>
+							<p id="en_attente">25 jours</p>
 						</div>
 						<div
 							class="flex justify-between text-slate-500 items-center lg:mb-2.5 text-[13px] md:text-[15px] mb-2"
 						>
 							<p>Approuvees</p>
-							<p>8 jours</p>
+							<p id="approuvee">8 jours</p>
 						</div>
 						<div
 							class="flex justify-between text-slate-500 items-center lg:mb-2.5 text-[13px] md:text-[15px] mb-2"
 						>
 							<p>Refuses</p>
-							<p>5 jours</p>
+							<p id="refusee">5 jours</p>
 						</div>
 					</div>
 
@@ -440,5 +511,6 @@
 				</p>
 			</div>
 		</footer>
+		<script type="module" src="/js/index.js"></script>
 	</body>
 </html>
